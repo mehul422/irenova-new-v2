@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Irenova core palette ─────────────────────────────── */
+  --color-void: #04080a;
+  --color-abyss: #060d0e;
+  --color-panel: #081113;
+  --color-panel-2: #0a1517;
+  --color-line: #122a2b;
+  --color-line-bright: #1d4a48;
+  --color-accent: #2ee8c8;
+  --color-accent-bright: #8bfce6;
+  --color-accent-dim: #17907c;
+  --color-ink: #e8fdf8;
+  --color-ink-dim: #9fb8b3;
+  --color-ink-faint: #5d7672;
+  --color-warn: #e8b64c;
+
+  /* ─── Typography ───────────────────────────────────────── */
+  --font-display: var(--font-archivo), "Arial Black", sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "Courier New", monospace;
+
+  /* ─── Motion tokens ────────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --glow-accent: 0 0 12px rgba(46, 232, 200, 0.45), 0 0 42px rgba(46, 232, 200, 0.16);
+  --glow-accent-soft: 0 0 8px rgba(46, 232, 200, 0.25), 0 0 24px rgba(46, 232, 200, 0.08);
+  --mx: 50vw;
+  --my: 50vh;
+}
+
+html {
+  /* Native jump scroll: CSS smooth-scroll would animate anchor jumps
+     through the pinned hero cinematic, which feels broken. */
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(46, 232, 200, 0.28);
+  color: #f2fffc;
+}
+
+/* Accessible focus */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─── Engineering grid backdrop ─────────────────────────── */
+.eng-grid {
+  background-image:
+    linear-gradient(rgba(46, 232, 200, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 232, 200, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.eng-grid-reactive {
+  position: relative;
+}
+
+.eng-grid-reactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(46, 232, 200, 0.07),
+    transparent 70%
+  );
+}
+
+/* ─── HUD framing ───────────────────────────────────────── */
+.hud-frame {
+  position: relative;
+  border: 1px solid var(--color-line);
+  background: rgba(8, 17, 19, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.hud-frame::before,
+.hud-frame::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--color-accent);
+  border-style: solid;
+  opacity: 0.85;
+}
+
+.hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.glow-text {
+  text-shadow: 0 0 18px rgba(46, 232, 200, 0.55), 0 0 60px rgba(46, 232, 200, 0.2);
+}
+
+.title-clamp {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Scanline shimmer for panels ───────────────────────── */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+.scanline {
+  position: absolute;
+  inset-inline: 0;
+  height: 25%;
+  background: linear-gradient(180deg, transparent, rgba(46, 232, 200, 0.05), transparent);
+  animation: scan 5.5s linear infinite;
+  pointer-events: none;
+}
+
+/* ─── Radar sweep ───────────────────────────────────────── */
+@keyframes sweep {
+  to { transform: rotate(360deg); }
+}
+
+.radar-sweep {
+  animation: sweep 6s linear infinite;
+  transform-origin: center;
+}
+
+/* ─── Marquee ───────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Blinking status dot ───────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(46, 232, 200, 0.9); }
+  50% { opacity: 0.35; box-shadow: 0 0 2px rgba(46, 232, 200, 0.3); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline,
+  .radar-sweep,
+  .marquee-track,
+  .pulse-dot {
+    animation: none;
+  }
+}
+
+/* Tabular numerals for telemetry */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Button sheen sweep ────────────────────────────────── */
+.btn-sheen {
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+a:hover > .btn-sheen,
+button:hover > .btn-sheen {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sheen {
+    display: none;
+  }
+}
+
+/* ─── Animated connector spokes ─────────────────────────── */
+@keyframes dashflow {
+  to { stroke-dashoffset: -24; }
+}
+
+.dash-line {
+  animation: dashflow 2.6s linear infinite;
+}
+
+/* ─── Ambient nebula blobs (kill flat black everywhere) ──── */
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, -4vh) scale(1.12); }
+}
+
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1.08); }
+  50% { transform: translate(-5vw, 5vh) scale(0.95); }
+}
+
+.ambient-blob {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-blob-a {
+  top: -12vh;
+  right: -10vw;
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle, rgba(46, 232, 200, 0.07), transparent 65%);
+  animation: blob-drift-a 46s ease-in-out infinite;
+}
+
+.ambient-blob-b {
+  bottom: -18vh;
+  left: -12vw;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(60, 110, 235, 0.06), transparent 65%);
+  animation: blob-drift-b 54s ease-in-out infinite;
+}
+
+/* ─── Comms transmission pulse ──────────────────────────── */
+@keyframes comms-pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-line,
+  .ambient-blob,
+  [class*="comms-pulse"] {
+    animation: none;
+  }
+}
